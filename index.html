@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <!-- Character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Page title -->
+    <title> Responsive Animated Product Card | CodingLab </title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Boxicons CDN for icons -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- Responsive scaling for mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </head>
+
+<body>
+
+  <!-- Product card wrapper -->
+  <div class="product-card">
+
+    <!-- Logo / cart icon section -->
+    <div class="logo-cart">
+      <!-- Optional brand logo -->
+      <img src="images/logo.jpg" alt="logo">
+      <i class='bx bx-shopping-bag'></i>
+    </div>
+
+    <!-- Product images shown based on selected color -->
+    <div class="main-images">
+      <!-- Default active image -->
+      <img id="blue" class="blue active" src="images/blue.png" alt="blue">
+      <img id="pink" class="pink" src="images/pink.png" alt="pink">
+      <img id="yellow" class="yellow" src="images/yellow.png" alt="yellow">
+    </div>
+
+    <!-- Product name, description, and rating -->
+    <div class="shoe-details">
+      <span class="shoe_name">ADDIDAS GAZE ZX</span>
+      <p>
+        Lorem ipsum dolor sit lorenm i amet, consectetur adipisicing elit.
+        Eum, ea, ducimus!
+      </p>
+
+      <!-- Star rating -->
+      <div class="stars">
+        <i class='bx bxs-star'></i>
+        <i class='bx bxs-star'></i>
+        <i class='bx bxs-star'></i>
+        <i class='bx bxs-star'></i>
+        <i class='bx bx-star'></i>
+      </div>
+    </div>
+
+    <!-- Color selection and price section -->
+    <div class="color-price">
+
+      <!-- Color selection -->
+      <div class="color-option">
+        <span class="color">Colour:</span>
+
+        <!-- Color circles -->
+        <div class="circles">
+          <!-- Active color by default -->
+          <span class="circle blue active" id="blue"></span>
+          <span class="circle pink" id="pink"></span>
+          <span class="circle yellow" id="yellow"></span>
+        </div>
+      </div>
+
+      <!-- Product price -->
+      <div class="price">
+        <span class="price_num">$09.00</span>
+        <span class="price_letter">Nine dollar only</span>
+      </div>
+    </div>
+
+    <!-- Add to cart button -->
+    <div class="button">
+      <div class="button-layer"></div>
+      <button>Add To Cart</button>
+    </div>
+
+  </div>
+
+  <!-- JavaScript to handle color switching -->
+  <script>
+    // Select the color option container
+    let circle = document.querySelector(".color-option");
+
+    // Listen for clicks inside the color option area
+    circle.addEventListener("click", (e) => {
+      let target = e.target;
+
+      // Check if a color circle was clicked
+      if (target.classList.contains("circle")) {
+
+        // Remove active class from previously selected circle
+        circle.querySelector(".active").classList.remove("active");
+
+        // Add active class to clicked circle
+        target.classList.add("active");
+
+        // Hide the currently active product image
+        document.querySelector(".main-images .active").classList.remove("active");
+
+        // Show product image that matches the selected color
+        document
+          .querySelector(`.main-images .${target.id}`)
+          .classList.add("active");
+      }
+    });
+  </script>
+</body>
+</html>
